@@ -4,7 +4,11 @@ An evaluation of the open BADAS-3.0 collision-anticipation model (Empiric Earth,
 
 ## Demo
 
-![Demo preview](media/demo_preview.gif)
+<!-- inline-videos -->
+**Full demo video (media/demo.mp4, 38 s)** ([full-quality file](media/demo.mp4))
+
+https://github.com/user-attachments/assets/5c61ac01-2e57-46a1-a2c3-32b8cdd66e8a
+
 
 [Full demo video (media/demo.mp4, 38 s)](media/demo.mp4): four Nexar public-test clips (the first two collision clips and the first two non-collision clips by id, not hand-picked), then a card with the Vietnamese numbers. For each clip the bar shows the BADAS-3.0 risk of the window ending at the last frame (the window the Nexar official score uses; it covers the last 2 s), and a WARNING banner appears over that last 2 s when it is at least 0.5. **These values are saved outputs of our earlier run (`results/nexar_scores_badas3_ours.json`); BADAS-3.0 is not run by this repo or by the demo script**, and there is one value per clip, not a curve. Result in the video: 1.00 and 1.00 on the two collision clips, 0.55 (a false warning at the 0.5 level) and 0.01 on the two normal clips (4 clips). Footage: Nexar Collision Prediction dataset excerpts (citation in the end card and under Data and licences). The Vietnamese clips are third-party and are not shown. The chart below is rendered from the three numbers in the Results table.
 
