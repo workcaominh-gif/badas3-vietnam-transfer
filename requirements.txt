@@ -1,0 +1,8 @@
+# BADAS-3.0 runtime (not pinned in the original run; versions unverified)
+torch
+numpy
+transformers>=4.53   # needs VJEPA2Encoder; read from the plan, unverified
+safetensors
+scikit-learn
+opencv-python
+# the official BADAS-3.0 package/clone is imported from --repo (not vendored here)

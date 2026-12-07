@@ -1,0 +1,19 @@
+{
+  "note": "Numbers copied by hand. 'source' says where each came from. Only the first two blocks are backed by files kept in this repo or its sibling repo.",
+  "kaggle_saved_predictions_rescored_with_our_rule": {
+    "source": "docs/eval_plan.md section 1 (third-party saved single-window predictions, re-scored with our grouping)",
+    "BADAS-3.0": {"public_mAP": 0.9455, "private_mAP": 0.9532},
+    "BADAS-2.0": {"public_mAP": 0.9388, "private_mAP": 0.9418},
+    "BADAS-1.0": {"public_mAP": 0.9221, "private_mAP": 0.9274},
+    "our BADAS-Open run (project table, not re-run)": {"public_mAP": 0.908, "private_mAP": 0.900}
+  },
+  "vn_test_crash_vs_normal_AP": {
+    "R3 (AplusVN_probe)": {"AP": 0.9104, "source": "vietnam-collision-finetune/results/eval_AplusVN_probe.json"},
+    "BADAS-Open": {"AP": 0.642, "source": "project notes, result file not found (unverified)"},
+    "BADAS-3.0": {"AP": 0.573, "source": "project notes, result file not found (unverified)"}
+  },
+  "nexar_reproduction_on_our_gpu_run": {
+    "public_mAP": 0.947, "private_mAP": 0.954,
+    "source": "project notes, result file not found (unverified)"
+  }
+}

@@ -1,0 +1,10 @@
+release/*
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+__pycache__/
+.venv/
+work/
+data/
