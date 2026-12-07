@@ -4,7 +4,9 @@ An evaluation of the open BADAS-3.0 collision-anticipation model (Empiric Earth,
 
 ## Demo
 
-No video. The Vietnamese test clips are third-party footage and cannot be republished. The chart below is rendered from the three numbers in the table; two of them are marked unverified.
+![Demo preview](media/demo_preview.gif)
+
+[Full demo video (media/demo.mp4, 38 s)](media/demo.mp4): four Nexar public-test clips (the first two collision clips and the first two non-collision clips by id, not hand-picked), then a card with the Vietnamese numbers. For each clip the bar shows the BADAS-3.0 risk of the window ending at the last frame (the window the Nexar official score uses; it covers the last 2 s), and a WARNING banner appears over that last 2 s when it is at least 0.5. **These values are saved outputs of our earlier run (`results/nexar_scores_badas3_ours.json`); BADAS-3.0 is not run by this repo or by the demo script**, and there is one value per clip, not a curve. Result in the video: 1.00 and 1.00 on the two collision clips, 0.55 (a false warning at the 0.5 level) and 0.01 on the two normal clips (4 clips). Footage: Nexar Collision Prediction dataset excerpts (citation in the end card and under Data and licences). The Vietnamese clips are third-party and are not shown. The chart below is rendered from the three numbers in the Results table.
 
 ![Vietnamese crash vs normal AP](media/vn_crash_vs_normal_ap.png)
 
@@ -56,19 +58,43 @@ flowchart LR
 
 ## How to run
 
+Python 3.11. The demo needs no GPU, no torch and no weights.
+
+```bash
+git clone <this repo> && cd badas3-vietnam-transfer
+python3.11 -m venv .venv && . .venv/bin/activate
+pip install numpy opencv-python        # enough for the demo; requirements.txt is for the full evaluation below
+brew install ffmpeg                    # or any ffmpeg on PATH
+
+# the demo (about 10 s): bundled Nexar clips + saved BADAS-3.0 scores
+python scripts/render_demo.py \
+    --clips media/clips/nexar_00002.mp4 media/clips/nexar_00009.mp4 media/clips/nexar_01044.mp4 media/clips/nexar_01056.mp4 \
+    --scores results/demo_scores.json --out demo.mp4 --gif demo_preview.gif
+# expected output:
+#   00002 label 1 BADAS-3.0 last-window risk 1.0
+#   00009 label 1 BADAS-3.0 last-window risk 1.0
+#   01044 label 0 BADAS-3.0 last-window risk 0.548
+#   01056 label 0 BADAS-3.0 last-window risk 0.006
+#   wrote demo.mp4  /  wrote demo_preview.gif      (demo.mp4 is about 1.4 MB, 38 s)
+```
+
+The demo command was run with Python 3.11.15 in an existing venv that had OpenCV and numpy, not a fresh install (unverified for a clean install).
+
+The full evaluation needs the official BADAS-3.0 code and weights and a GPU. It was **not re-run** after the paths were rewritten:
+
 ```bash
 pip install -r requirements.txt
 git clone https://github.com/empiric-earth/badas3 badas3_repo     # official code (Apache-2.0)
 # weights: download from the official release into ./work/models/badas3
 
 export PYTHONPATH=../vietnam-collision-finetune/src/fcw
-python src/badas3_eval/score_saved_predictions.py --repo badas3_repo --solution data/nexar-test/solution.csv
+python src/badas3_eval/score_saved_predictions.py --repo badas3_repo --solution data/nexar-test/solution.csv   # needs the Nexar solution.csv
 python src/badas3_eval/audit_snapshot.py --snapshot work/models/badas3 --repo badas3_repo
 python src/badas3_eval/eval_badas3.py nexar --help      # GPU needed
 python src/badas3_eval/eval_badas3.py vn --help
 ```
 
-The default paths inside the scripts were rewritten to `./work/...` and `./data/...` and have not been re-run since.
+Result files from the original BADAS-3.0 run are in `results/`: `nexar_scores_badas3_ours.json` (per-clip last-window risk on the Nexar test), `nexar_official_badas3.json` (official-rule mAP for "theirs" = BADAS repo's saved predictions and "ours" = our run: public 0.9474 / 0.9429, private 0.9543 / 0.9560) and `vn_table_badas3.md` (the Vietnamese table: BADAS-3.0 0.573, BADAS-Open 0.642, R3 0.910 crash-vs-normal AP). These match the numbers in the Results table; the files were found after the table was written, so footnote [2] is now backed by them. The Vietnamese log in the same run lists 625 clips (27 crash, 148 near-miss, 450 normal) in the val and test parts together, which differs from the 9 / 225 test split described above; which clips the AP in `vn_table_badas3.md` used was not checked (unverified).
 
 ## Checkpoints
 
